@@ -1,13 +1,17 @@
 import { describe, it, expect } from 'vitest';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 
 const execFileAsync = promisify(execFile);
+// The repo root, wherever it is checked out (it was hard-coded to /home/user/ai-code-accelerator, which only
+// existed where the test was written, so every CI run failed with ENOENT).
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 async function runCLI(args = []) {
   try {
     const { stdout, stderr } = await execFileAsync('node', ['src/index.js', ...args], {
-      cwd: '/home/user/ai-code-accelerator',
+      cwd: REPO_ROOT,
       env: { ...process.env, ANTHROPIC_API_KEY: undefined },
     });
     return { stdout, stderr, exitCode: 0 };

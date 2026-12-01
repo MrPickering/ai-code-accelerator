@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [18, 20, 22]
+        node-version: [20, 22]  # Node 18 is end-of-life and lacks util.styleText, which the code now uses
 
     steps:
       - uses: actions/checkout@v4
